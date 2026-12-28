@@ -571,6 +571,32 @@
     .os-gallery span { width: 15em; height: 10em; display: grid; place-items: center; background: #ffe0ef; border: 2px solid #d4589e; font-size: 0.6em; color: #a0527d; }
     .os-call { font-size: 0.9em; font-weight: 700; }
 
+    /* CLIENT REVIEW: one client at a time. Each review is a .review-card, so more can be added as slides later. */
+    .reviews { background: var(--cream); padding-bottom: 0; }
+    .reviews-inner { max-width: 1160px; margin: 0 auto; }
+    .review-card {
+      display: grid; grid-template-columns: 1.05fr 1fr; margin: 0; padding: 12px;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm);
+    }
+    .review-work {
+      display: grid; place-items: center; padding: clamp(1.4rem, 3.5vw, 3rem); border-radius: 14px;
+      background: linear-gradient(140deg, var(--bloom-a), var(--bloom-b) 55%, var(--bloom-c));
+    }
+    .review-shot { width: 100%; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(110,60,30,0.16); }
+    .review-bar { display: flex; gap: 6px; padding: 10px 14px; background: #efece4; }
+    .review-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cfcabd; }
+    .review-shot img, .review-shot-empty { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
+    .review-shot-empty { display: grid; place-items: center; padding: 1rem; text-align: center; font-size: 0.9rem; color: var(--ink-soft); background: var(--cream); }
+    .review-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.8rem, 4vw, 3.6rem); }
+    .review-stars { display: flex; gap: 4px; margin-bottom: 1.4rem; color: #d9893b; }
+    .review-stars svg { width: 22px; height: 22px; fill: currentColor; }
+    .review-quote { margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.28; color: var(--forest); text-wrap: pretty; }
+    .review-by { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+    .review-face { flex-shrink: 0; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; object-fit: cover; color: #9a6a4c; background: var(--bloom-panel); }
+    .review-face svg { width: 28px; height: 28px; }
+    .review-name { font-weight: 600; color: var(--ink); }
+    .review-biz { margin-top: 0.15rem; font-size: 0.92rem; color: var(--ink-soft); }
+
     /* PRICING */
     .pricing { background: var(--cream); }
     .pricing-inner { max-width: 1160px; margin: 0 auto; }
@@ -698,7 +724,7 @@
     }
     @media (max-width: 980px) {
       .hero { padding-top: 7.5rem; }
-      .compare, .contact-inner { grid-template-columns: 1fr; }
+      .compare, .contact-inner, .review-card { grid-template-columns: 1fr; }
       /* Once stacked, centre the comparison and contact intros */
       .compare-title, .compare-sub, .contact-intro .section-title, .contact-intro .section-sub { text-align: center; }
       .compare-sub, .contact-intro .section-sub { margin-inline: auto; }
@@ -1340,6 +1366,38 @@
         <a href="#contact" class="btn-primary">Book a free call</a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CLIENT REVIEW
+     Everything inside the card is a placeholder. Swap in a real client's words, name, photo, website
+     and the star rating they actually gave. -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="head-center">
+      <h2 class="section-title">What it’s like <em>to work with us.</em></h2>
+    </div>
+    <figure class="review-card">
+      <div class="review-work">
+        <div class="review-shot">
+          <div class="review-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <!-- Replace with: <img src="images/reviews/client-site.webp" alt="[Business] website" loading="lazy"> -->
+          <div class="review-shot-empty">Picture of their new website</div>
+        </div>
+      </div>
+      <div class="review-body">
+        <div class="review-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.1 3.3 1.2-6.9-5-4.8 6.9-.9z"/></svg></div>
+        <blockquote class="review-quote">“Your client’s words go here. Two or three sentences about working with you both, and what the new website has done for their business.”</blockquote>
+        <figcaption class="review-by">
+          <!-- Replace with: <img class="review-face" src="images/reviews/client.webp" alt=""> -->
+          <span class="review-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.500-5.800s6.700 2 7.500 5.800"/></svg></span>
+          <div>
+            <p class="review-name">Client name</p>
+            <p class="review-biz">Business name, suburb</p>
+          </div>
+        </figcaption>
+      </div>
+    </figure>
   </div>
 </section>
 
