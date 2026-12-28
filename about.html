@@ -50,12 +50,17 @@
       --ink: #14170f;
       --ink-soft: #525a4e;
       --ink-muted: #6b7268; /* lightest grey that still passes 4.5:1 on cream and white */
-      --night: #030a05;
-      --night-2: #06170b;
       --r-sm: 10px;
       --r-lg: 22px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow-lg: 0 40px 90px rgba(1,32,11,0.18);
+
+      /* soft colour sections, taken from the hero flower */
+      --bloom-a: #dedaf0; /* lilac petals */
+      --bloom-b: #e4ebdb; /* pale green petals */
+      --bloom-c: #f7e6da; /* peach centre */
+      --bloom-panel: #ebe8f6; /* flat panels: comparison column, featured plan */
+      --bloom-line: #d3cee8;
     }
 
     html { scroll-behavior: smooth; }
@@ -84,6 +89,7 @@
       border-bottom: 1px solid transparent;
       transition: padding 0.35s var(--ease), background 0.35s, border-color 0.35s, box-shadow 0.35s;
     }
+    nav:not(.scrolled) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
     nav.scrolled {
       padding-top: 0.85rem; padding-bottom: 0.85rem;
       background: rgba(251,250,246,0.9);
@@ -114,15 +120,6 @@
       transition: background 0.25s, transform 0.2s var(--ease), box-shadow 0.25s;
     }
     .nav-cta:hover { background: var(--forest-mid) !important; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(1,50,18,0.28); }
-    nav.on-dark { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    nav.on-dark.scrolled { background: rgba(3,11,6,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom-color: rgba(255,255,255,0.08); box-shadow: none; }
-    nav.on-dark .nav-word { color: #fff; }
-    nav.on-dark .nav-mark { box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
-    nav.on-dark .nav-links a:not(.nav-cta) { color: rgba(255,255,255,0.75); }
-    nav.on-dark .nav-links a:not(.nav-cta):hover, nav.on-dark .nav-links a[aria-current="page"] { color: #fff; }
-    nav.on-dark .nav-links a:not(.nav-cta)::after { background: #fff; }
-    nav.on-dark .nav-cta { background: #fff !important; color: var(--forest-deep) !important; box-shadow: none; }
-    nav.on-dark .nav-cta:hover { background: var(--mint-soft) !important; }
 
     /* BUTTONS */
     .btn-primary {
@@ -150,15 +147,16 @@
 
     /* PAGE HEADER */
     .page-header {
-      position: relative; overflow: hidden; text-align: center; color: #fff;
+      position: relative; overflow: hidden; text-align: center;
       padding: clamp(9rem, 20vh, 12rem) clamp(1.2rem, 5vw, 3.5rem) clamp(4.5rem, 9vw, 7rem);
       background:
-        radial-gradient(60% 60% at 50% 0%, rgba(11,157,67,0.18), transparent 70%),
-        linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
+        radial-gradient(60% 75% at 12% 8%, var(--bloom-a), transparent 72%),
+        radial-gradient(55% 70% at 92% 18%, var(--bloom-c), transparent 72%),
+        radial-gradient(75% 70% at 60% 105%, var(--bloom-b), transparent 75%),
+        var(--bloom-panel);
     }
-    .page-header .section-label { color: var(--mint); }
     .page-title { margin-bottom: 1.4rem; font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.03; }
-    .page-sub { max-width: 34rem; margin: 0 auto; font-size: 1.08rem; line-height: 1.7; font-weight: 300; color: rgba(255,255,255,0.7); text-wrap: pretty; }
+    .page-sub { max-width: 34rem; margin: 0 auto; font-size: 1.08rem; line-height: 1.7; font-weight: 300; color: var(--ink-soft); text-wrap: pretty; }
 
     /* FOUNDERS */
     .founders { background: var(--cream); }
@@ -185,16 +183,15 @@
 
     /* CONTACT — same as the homepage */
     .contact {
-      position: relative; overflow: hidden; color: #fff;
+      position: relative; overflow: hidden;
       background:
-        radial-gradient(45% 50% at 12% 10%, rgba(11,157,67,0.16), transparent 70%),
-        linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
+        radial-gradient(60% 75% at 12% 8%, var(--bloom-a), transparent 72%),
+        radial-gradient(55% 70% at 92% 18%, var(--bloom-c), transparent 72%),
+        radial-gradient(75% 70% at 60% 105%, var(--bloom-b), transparent 75%),
+        var(--bloom-panel);
     }
     .contact-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-    .contact .section-label { color: var(--mint); }
-    .contact .section-title { color: #fff; }
-    .contact .section-sub { color: rgba(255,255,255,0.66); }
-    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 40px 100px rgba(0,0,0,0.45); }
+    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px rgba(60,52,110,0.18); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.1rem; }
     .form-group label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); }
@@ -231,13 +228,13 @@
     footer {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem 2rem;
       padding: 2.4rem clamp(1.2rem, 5vw, 3.5rem);
-      background: var(--night); color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--cream); color: var(--ink-muted); border-top: 1px solid var(--line);
       font-size: 0.78rem; letter-spacing: 0.04em;
     }
-    footer a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--mint); }
+    footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--forest); }
     .footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.6rem; }
-    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.02em; color: rgba(255,255,255,0.88); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.02em; color: var(--forest); }
 
     /* ANIMATIONS */
     .fade-up { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
@@ -276,7 +273,7 @@
 </head>
 <body>
 
-<nav id="nav" class="on-dark">
+<nav id="nav">
   <a class="nav-logo" href="index.html">
     <span class="nav-mark">M</span>
     <span class="nav-word">Midsomer Design</span>
@@ -390,16 +387,11 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
 
-  // Nav: compact once scrolled, white while it sits over a dark section
+  // Nav: compact once scrolled
   const navEl = document.getElementById('nav');
-  const darkSections = document.querySelectorAll('.page-header, .contact, footer');
   function onScroll() {
     navEl.classList.toggle('scrolled', window.scrollY > 20);
-    const mid = navEl.offsetHeight / 2;
-    navEl.classList.toggle('on-dark', Array.from(darkSections).some(s => {
-      const r = s.getBoundingClientRect();
-      return r.top <= mid && r.bottom > mid;
-    }));
+
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });

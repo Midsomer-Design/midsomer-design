@@ -68,9 +68,12 @@
       --r-lg: 22px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* dark sections (same as the hero) */
-      --night: #030a05;
-      --night-2: #06170b;
+      /* soft colour sections, taken from the hero flower */
+      --bloom-a: #dedaf0; /* lilac petals */
+      --bloom-b: #e4ebdb; /* pale green petals */
+      --bloom-c: #f7e6da; /* peach centre */
+      --bloom-panel: #ebe8f6; /* flat panels: comparison column, featured plan */
+      --bloom-line: #d3cee8;
     }
 
     html { scroll-behavior: smooth; }
@@ -133,15 +136,6 @@
     }
     .nav-cta:hover { background: var(--forest-mid) !important; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(1,50,18,0.28); }
     /* nav while it sits over the dark hero */
-    nav.on-dark { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
-    nav.on-dark.scrolled { background: rgba(3,11,6,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom-color: rgba(255,255,255,0.08); box-shadow: none; }
-    nav.on-dark .nav-word { color: #fff; }
-    nav.on-dark .nav-mark { box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
-    nav.on-dark .nav-links a:not(.nav-cta) { color: rgba(255,255,255,0.75); }
-    nav.on-dark .nav-links a:not(.nav-cta):hover { color: #fff; }
-    nav.on-dark .nav-links a:not(.nav-cta)::after { background: #fff; }
-    nav.on-dark .nav-cta { background: #fff !important; color: var(--forest-deep) !important; box-shadow: none; }
-    nav.on-dark .nav-cta:hover { background: var(--mint-soft) !important; }
 
     /* BUTTONS */
     .btn-primary {
@@ -420,23 +414,8 @@
     .text-link:hover::after { transform: translateX(3px); }
     .path .text-link { margin-top: auto; }
 
-    /* pictures of example sites in the two cards, in little browser windows (sized off their own width) */
-    .mini { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: inline-size; border-radius: 14px; background: var(--paper); }
-    .mini-win { position: absolute; left: 8cqw; right: 8cqw; top: 8cqw; bottom: -2cqw; display: flex; flex-direction: column; overflow: hidden; border-radius: 2cqw; background: #fff; box-shadow: 0 3cqw 8cqw rgba(1,32,11,0.12); }
-    .mini-chrome { flex-shrink: 0; height: 5.5cqw; display: flex; align-items: center; gap: 1cqw; padding: 0 2.4cqw; background: #f1efe8; border-bottom: 1px solid #e4e2d9; }
-    .mini-chrome i { width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #d6d3c8; }
-    .mini-img { display: block; flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top center; }
-    .mini-live { position: absolute; right: 5cqw; bottom: 5cqw; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: var(--forest); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; box-shadow: 0 8px 20px rgba(1,32,11,0.25); }
-    .mini-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px rgba(159,224,180,0.25); }
-    /* the Existing website card shows the old and new café sites side by side */
-    .mini-shot { position: absolute; width: 58cqw; overflow: hidden; border-radius: 1.6cqw; background: #fff; box-shadow: 0 2.5cqw 7cqw rgba(1,32,11,0.16); }
-    .mini-shot:first-child { left: 6cqw; top: 6cqw; }
-    .mini-shot:last-child { right: 6cqw; top: 19cqw; }
-    .mini-shot .mini-chrome { height: 3.6cqw; gap: 0.7cqw; padding: 0 1.6cqw; }
-    .mini-shot .mini-chrome i { width: 0.9cqw; height: 0.9cqw; }
-    .mini-shot img { display: block; width: 100%; height: auto; }
-    .mini-shot figcaption { position: absolute; left: 2cqw; bottom: 2cqw; padding: 0.25em 0.7em; border-radius: 999px; background: rgba(20,23,15,0.72); color: #fff; font-size: clamp(0.55rem, 2.4cqw, 0.68rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-    .mini-shot figcaption.is-after { left: auto; right: 2cqw; background: var(--forest); }
+    /* picture of an example site, filling the top of each card */
+    .path-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
 
     /* HOW WE COMPARE */
     .compare {
@@ -450,13 +429,13 @@
     .ct thead th { padding-top: 1.35rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
     .ct tbody th { padding-left: 0; font-weight: 500; color: var(--ink); }
     .ct td { font-weight: 300; color: var(--ink-muted); }
-    .ct .ct-us { background: var(--night-2); color: #fff; font-weight: 500; border-bottom-color: rgba(255,255,255,0.08); }
-    .ct thead .ct-us { color: var(--mint); border-radius: 14px 14px 0 0; }
+    .ct .ct-us { background: var(--bloom-panel); color: var(--ink); font-weight: 500; border-bottom-color: var(--bloom-line); }
+    .ct thead .ct-us { color: var(--forest); border-radius: 14px 14px 0 0; }
     .ct tbody tr:last-child th, .ct tbody tr:last-child td { border-bottom: 0; }
     .ct tbody tr:last-child .ct-us { border-radius: 0 0 14px 14px; }
     .ct td.ct-us::before {
       content: ''; display: inline-block; width: 15px; height: 15px; margin-right: 0.7rem; vertical-align: -2px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fe0b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047a30' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
     /* HOW IT WORKS — layout kept as-is */
@@ -505,26 +484,25 @@
 
     /* OUR DESIGNS — before / after */
     .work {
-      position: relative; overflow: hidden; color: #fff;
+      position: relative; overflow: hidden;
       background:
-        radial-gradient(55% 40% at 50% 0%, rgba(11,157,67,0.14), transparent 70%),
-        linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
+        radial-gradient(60% 75% at 12% 8%, var(--bloom-a), transparent 72%),
+        radial-gradient(55% 70% at 92% 18%, var(--bloom-c), transparent 72%),
+        radial-gradient(75% 70% at 60% 105%, var(--bloom-b), transparent 75%),
+        var(--bloom-panel);
     }
-    .work .section-label, .contact .section-label { color: var(--mint); }
-    .work .section-title, .contact .section-title { color: #fff; }
-    .work .section-sub, .contact .section-sub { color: rgba(255,255,255,0.66); }
     .work-inner { max-width: 1100px; margin: 0 auto; }
     .ba-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
     .ba-tab {
       padding: 0.7rem 1.3rem; border-radius: 999px; cursor: pointer;
       font-family: 'DM Sans', sans-serif; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-      color: rgba(255,255,255,0.72); background: transparent; border: 1px solid rgba(255,255,255,0.2);
+      color: var(--ink-soft); background: rgba(255,255,255,0.55); border: 1px solid rgba(20,23,15,0.12);
       transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
-    .ba-tab:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
-    .ba-tab[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--forest-deep); }
-    .ba-tab:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-    .ba-window { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08); }
+    .ba-tab:hover { color: var(--ink); border-color: rgba(20,23,15,0.3); }
+    .ba-tab[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .ba-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .ba-window { overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 36px 90px rgba(60,52,110,0.24), 0 0 0 1px rgba(60,52,110,0.08); }
     .ba-bar { position: relative; display: flex; align-items: center; gap: 0.9rem; height: 42px; padding: 0 0.8rem 0 1rem; background: #efeee9; border-bottom: 1px solid #dedcd4; }
     .ba-dots { display: flex; gap: 7px; }
     .ba-dots i { width: 11px; height: 11px; border-radius: 50%; background: #d4d2c9; }
@@ -627,17 +605,9 @@
     .pricing-cta::after { content: '→'; transition: transform 0.28s var(--ease); }
     .pricing-cta:hover { background: var(--forest-mid); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(1,50,18,0.24); }
     .pricing-cta:hover::after { transform: translateX(4px); }
-    .pricing-card.featured { background: var(--night-2); border-color: var(--night-2); color: #fff; box-shadow: 0 24px 60px rgba(1,32,11,0.22); }
-    .pricing-card.featured:hover { border-color: var(--night-2); box-shadow: 0 30px 70px rgba(1,32,11,0.3); }
-    .pricing-card.featured .pricing-plan { color: var(--mint); }
-    .pricing-card.featured .pricing-price { color: #fff; }
-    .pricing-card.featured .pricing-period { color: rgba(255,255,255,0.6); }
-    .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.72); }
-    .pricing-card.featured .pricing-features { border-top-color: rgba(255,255,255,0.12); }
-    .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.86); border-bottom-color: rgba(255,255,255,0.12); }
-    .pricing-card.featured .pricing-features li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fe0b4' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E"); }
-    .pricing-card.featured .pricing-cta { background: #fff; color: var(--forest-deep); }
-    .pricing-card.featured .pricing-cta:hover { background: var(--mint-soft); box-shadow: 0 10px 26px rgba(0,0,0,0.3); }
+    .pricing-card.featured { background: linear-gradient(165deg, var(--bloom-a), var(--bloom-panel) 45%, var(--bloom-c)); border-color: var(--bloom-line); box-shadow: 0 24px 60px rgba(60,52,110,0.14); }
+    .pricing-card.featured:hover { border-color: var(--bloom-line); box-shadow: 0 30px 70px rgba(60,52,110,0.2); }
+    .pricing-card.featured .pricing-features, .pricing-card.featured .pricing-features li { border-color: rgba(60,52,110,0.16); }
     .pricing-dots { display: none; }
 
     /* FAQ */
@@ -666,13 +636,15 @@
 
     /* CONTACT */
     .contact {
-      position: relative; overflow: hidden; color: #fff;
+      position: relative; overflow: hidden;
       background:
-        radial-gradient(45% 50% at 12% 10%, rgba(11,157,67,0.16), transparent 70%),
-        linear-gradient(180deg, var(--night-2) 0%, var(--night) 100%);
+        radial-gradient(60% 75% at 12% 8%, var(--bloom-a), transparent 72%),
+        radial-gradient(55% 70% at 92% 18%, var(--bloom-c), transparent 72%),
+        radial-gradient(75% 70% at 60% 105%, var(--bloom-b), transparent 75%),
+        var(--bloom-panel);
     }
     .contact-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 40px 100px rgba(0,0,0,0.45); }
+    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px rgba(60,52,110,0.18); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.1rem; }
     .form-group label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); }
@@ -709,13 +681,13 @@
     footer {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem 2rem;
       padding: 2.4rem clamp(1.2rem, 5vw, 3.5rem);
-      background: var(--night); color: rgba(255,255,255,0.55); border-top: 1px solid rgba(255,255,255,0.08);
+      background: var(--cream); color: var(--ink-muted); border-top: 1px solid var(--line);
       font-size: 0.78rem; letter-spacing: 0.04em;
     }
-    footer a { color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; }
-    footer a:hover { color: var(--mint); }
+    footer a { color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--forest); }
     .footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1.6rem; }
-    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.02em; color: rgba(255,255,255,0.88); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.02em; color: var(--forest); }
 
     /* ANIMATIONS */
     .fade-up { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
@@ -924,7 +896,7 @@
 </head>
 <body>
 
-<nav id="nav" class="on-dark">
+<nav id="nav">
   <a class="nav-logo" href="#">
     <span class="nav-mark">M</span>
     <span class="nav-word">Midsomer Design</span>
@@ -1132,18 +1104,7 @@
 
     <div class="paths-grid">
       <article class="path path-refresh fade-up">
-        <div class="mini" aria-hidden="true">
-          <figure class="mini-shot">
-            <div class="mini-chrome"><i></i><i></i><i></i></div>
-            <img src="images/paths/cafe-before.jpg" alt="" width="960" height="600" loading="lazy" decoding="async">
-            <figcaption>Before</figcaption>
-          </figure>
-          <figure class="mini-shot">
-            <div class="mini-chrome"><i></i><i></i><i></i></div>
-            <img src="images/paths/cafe-after.jpg" alt="" width="960" height="600" loading="lazy" decoding="async">
-            <figcaption class="is-after">After</figcaption>
-          </figure>
-        </div>
+        <img class="path-shot" src="images/paths/refresh-salon.jpg" alt="A modern hair salon website we could design" width="1360" height="850" loading="lazy" decoding="async">
         <div class="path-body">
           <p class="path-kicker">$0 upfront</p>
           <h3 class="path-title">Refresh your website</h3>
@@ -1153,13 +1114,7 @@
       </article>
 
       <article class="path fade-up">
-        <div class="mini" aria-hidden="true">
-          <div class="mini-win">
-            <div class="mini-chrome"><i></i><i></i><i></i></div>
-            <img class="mini-img" src="images/paths/tidewell.jpg" alt="" width="960" height="600" loading="lazy" decoding="async">
-          </div>
-          <span class="mini-live"><i></i>Live</span>
-        </div>
+        <img class="path-shot" src="images/paths/launch-blue-door.jpg" alt="A website for a newly opened sweet shop, with its owner smiling at the door" width="1360" height="850" loading="lazy" decoding="async">
         <div class="path-body">
           <p class="path-kicker">Look established from day one</p>
           <h3 class="path-title">Launch your first website</h3>
@@ -1390,7 +1345,7 @@
       </div>
 
       <div class="work-cta">
-        <a href="#contact" class="btn-primary btn-light">Book a free call</a>
+        <a href="#contact" class="btn-primary">Book a free call</a>
       </div>
     </div>
   </div>
@@ -1604,7 +1559,6 @@
 
   // Nav state
   const navEl = document.getElementById('nav');
-  const darkSections = document.querySelectorAll('.hero:not(.hero--light), .work, .contact, footer');
 
   // Hero background video: tall file on portrait screens, wide otherwise. Reduced motion keeps the still frame.
   (function () {
@@ -1620,12 +1574,7 @@
   function onScroll() {
     const y = window.scrollY;
     navEl.classList.toggle('scrolled', y > 20);
-    // white nav while it sits over a dark section
-    const mid = navEl.offsetHeight / 2;
-    navEl.classList.toggle('on-dark', Array.from(darkSections).some(s => {
-      const r = s.getBoundingClientRect();
-      return r.top <= mid && r.bottom > mid;
-    }));
+
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
