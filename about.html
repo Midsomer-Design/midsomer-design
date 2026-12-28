@@ -55,12 +55,12 @@
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       --shadow-lg: 0 40px 90px rgba(1,32,11,0.18);
 
-      /* soft colour sections, taken from the hero flower */
-      --bloom-a: #dedaf0; /* lilac petals */
-      --bloom-b: #e4ebdb; /* pale green petals */
-      --bloom-c: #f7e6da; /* peach centre */
-      --bloom-panel: #ebe8f6; /* flat panels: comparison column, featured plan */
-      --bloom-line: #d3cee8;
+      /* soft colour sections: warm peach, from the centre of the hero flower */
+      --bloom-a: #f8d9c6; /* peach */
+      --bloom-b: #f6ecd2; /* pale butter */
+      --bloom-c: #f3d7da; /* blush */
+      --bloom-panel: #fae9dd; /* flat panels: comparison column, featured plan */
+      --bloom-line: #ecd0bd;
     }
 
     html { scroll-behavior: smooth; }
@@ -191,7 +191,7 @@
         var(--bloom-panel);
     }
     .contact-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px rgba(60,52,110,0.18); }
+    .contact-form { padding: clamp(1.6rem, 4vw, 2.6rem); border-radius: var(--r-lg); background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px rgba(110,62,40,0.18); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
     .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.1rem; }
     .form-group label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); }
