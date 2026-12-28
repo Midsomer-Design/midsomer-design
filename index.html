@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -86,11 +86,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* fine paper grain over the whole page */
-    body::after {
-      content: ''; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: 0.35;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
-    }
 
     ::selection { background: var(--forest); color: #fff; }
 
@@ -99,15 +94,13 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 1.35rem clamp(1.2rem, 5vw, 3.5rem);
-      background: rgba(251,250,246,0.72);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      background: rgba(251,250,246,0.97);
       border-bottom: 1px solid transparent;
       transition: padding 0.35s var(--ease), background 0.35s, border-color 0.35s, box-shadow 0.35s;
     }
     nav.scrolled {
       padding-top: 0.85rem; padding-bottom: 0.85rem;
-      background: rgba(251,250,246,0.9);
+      background: rgba(251,250,246,0.97);
       border-bottom-color: var(--line);
       box-shadow: 0 1px 20px rgba(1,32,11,0.05);
     }
@@ -181,14 +174,18 @@
       position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: min(100%, 62rem);
       object-fit: cover; object-position: 50% 35%; pointer-events: none;
       opacity: 0.5;
-      -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 92%);
-      mask-image: linear-gradient(180deg, #000 45%, transparent 92%);
     }
     /* Light hero: pale background and dark text to suit the pastel flower. Remove hero--light from the section to go back to the dark green hero. */
     .hero--light { color: var(--ink); background: #f3f3f4; }
     .hero--light .hero-video { opacity: 0.8; }
     /* a soft pale veil behind the words keeps the grey subtitle readable over the petals */
-    .hero--light::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 40rem; pointer-events: none; background: radial-gradient(50% 45% at 50% 42%, rgba(243,243,244,0.7), transparent 75%); }
+    .hero--light::before {
+      content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: min(100%, 62rem); pointer-events: none;
+      /* the second layer fades the video out above the showcase; cheaper than masking a playing video */
+      background:
+        radial-gradient(50% 45% at 50% 42%, rgba(243,243,244,0.7), transparent 75%) top / 100% 40rem no-repeat,
+        linear-gradient(180deg, rgba(243,243,244,0) 45%, #f3f3f4 92%);
+    }
     .hero--light .hero-title { color: var(--ink); }
     .hero--light .hero-sub { color: var(--ink-soft); }
     .hero--light .hero-sub strong { color: var(--ink); }
@@ -198,7 +195,7 @@
     .hero--light .showcase-card::after { background: #f3f3f4; }
     .hero--light .showcase-btn { color: var(--ink-soft); }
     .hero--light .showcase-btn:hover { color: var(--ink); }
-    body:has(.hero--light) nav:not(.scrolled) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body:has(.hero--light) nav:not(.scrolled) { background: transparent; }
 
     /* SHOWCASE — carousel of example sites in the hero */
     .showcase { position: relative; z-index: 1; margin-top: clamp(3.5rem, 8vh, 5.5rem); }
@@ -254,7 +251,7 @@
     .m-cafe .mk-h em { color: #b0603a; }
     .m-cafe .mk-text { opacity: 0.75; margin-bottom: 2em; }
     .m-cafe-copy .mk-btn { font-size: 0.9em; }
-    .m-cafe-ph { margin: 0 2.4em 2.4em 0; border-radius: 1em; background: #b88862 url(images/showcase/little-fern-breakfast-v2.jpg) center 56% / cover no-repeat; }
+    .m-cafe-ph { margin: 0 2.4em 2.4em 0; border-radius: 1em; background: #b88862 url(images/showcase/little-fern-breakfast-v2.webp) center 56% / cover no-repeat; }
     .m-cafe-chip { position: absolute; left: 1.4em; bottom: 1.4em; padding: 0.65em 1.1em; border-radius: 999px; background: #f3ece1; font-size: 0.75em; font-weight: 500; }
 
     .m-rest { background: #16120f; color: #efe6d6; }
@@ -263,7 +260,7 @@
     .m-rest .mk-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5em; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; }
     .m-rest .mk-nav .mk-btn { justify-self: end; border: 1px solid #d4b17a; color: #d4b17a; border-radius: 0; }
     .m-rest-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
-    .m-rest-ph { background: #332317 url(images/showcase/osteria-pasta-v2.jpg) center 58% / cover no-repeat; }
+    .m-rest-ph { background: #332317 url(images/showcase/osteria-pasta-v2.webp) center 58% / cover no-repeat; }
     .m-rest-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 2em 3.2em; }
     .m-rest .mk-eyebrow { color: #d4b17a; }
     .m-rest .mk-h { font-family: 'Cormorant Garamond', serif; font-size: 3.9em; font-weight: 400; margin-bottom: 0.5em; }
@@ -286,7 +283,7 @@
     .m-trade .mk-text { color: #56627a; margin-bottom: 1.6em; }
     .m-trade-tags { display: flex; flex-wrap: wrap; gap: 0.5em; }
     .m-trade-tags span { font-size: 0.72em; font-weight: 500; padding: 0.55em 0.9em; border-radius: 0.35em; background: #f1f4f8; }
-    .m-trade-ph { background: #37577d url(images/showcase/ridgeline-plumber-v2.jpg) 58% 45% / cover no-repeat; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+    .m-trade-ph { background: #37577d url(images/showcase/ridgeline-plumber-v2.webp) 58% 45% / cover no-repeat; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
     .m-trade-chip { position: absolute; right: 1.6em; bottom: 1.6em; background: #fff; color: #13233a; font-size: 0.75em; font-weight: 700; padding: 0.7em 1.1em; border-radius: 0.35em; }
 
     .m-fit { background: #0e0e0d; color: #f1f1ec; }
@@ -312,7 +309,7 @@
     .m-salon-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 1.2em; padding: 0 2.4em; }
     .m-salon-grid .mk-ph { border-radius: 20em 20em 0 0; }
     .m-salon-grid .mk-ph:nth-child(1) { margin-top: 3em; background: linear-gradient(175deg, #ebc6ba, #c28b82); }
-    .m-salon-grid .mk-ph:nth-child(2) { background: #b77f7f url(images/showcase/juniper-salon.jpg) 62% 40% / cover no-repeat; }
+    .m-salon-grid .mk-ph:nth-child(2) { background: #b77f7f url(images/showcase/juniper-salon.webp) 62% 40% / cover no-repeat; }
     .m-salon-grid .mk-ph:nth-child(3) { margin-top: 3em; background: linear-gradient(175deg, #efd7c6, #c49f84); }
 
     /* Accounting example — an editorial identity, with a real advisory setting. */
@@ -335,7 +332,7 @@
     .m-acct-actions { display: flex; align-items: center; gap: 1.4em; }
     .m-acct-actions .mk-btn { font-size: 0.78em; }
     .m-acct-link { font-size: 0.72em; padding-bottom: 0.3em; border-bottom: 1px solid #a6afa7; }
-    .m-acct-photo { position: relative; min-height: 0; margin: 1.8em 2.4em 1.8em 0; overflow: hidden; background: #ddd8cb url(images/showcase/hale-advisory-v2.jpg) center 43% / cover no-repeat; }
+    .m-acct-photo { position: relative; min-height: 0; margin: 1.8em 2.4em 1.8em 0; overflow: hidden; background: #ddd8cb url(images/showcase/hale-advisory-v2.webp) center 43% / cover no-repeat; }
     .m-acct-photo::after { content: ''; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, rgba(18,33,41,0.8)); }
     .m-acct-caption { position: absolute; z-index: 1; left: 1.5em; right: 1.5em; bottom: 1.5em; padding-top: 1em; border-top: 1px solid rgba(255,255,255,0.4); color: #fff; }
     .m-acct-caption small { display: block; font-size: 0.58em; letter-spacing: 0.17em; text-transform: uppercase; margin-bottom: 0.6em; }
@@ -359,10 +356,10 @@
     .m-shop-item { display: flex; flex-direction: column; min-height: 0; }
     .m-shop-item .mk-ph { flex: 1; border-radius: 0.7em; }
     .m-shop-item p { display: flex; justify-content: space-between; padding: 0.8em 0 1.4em; font-size: 0.8em; font-weight: 500; }
-    .m-shop-item:nth-child(1) .mk-ph { background: url(images/bouquets/meadow.jpg) center / cover no-repeat; }
-    .m-shop-item:nth-child(2) .mk-ph { background: url(images/bouquets/blush-peony.jpg) center / cover no-repeat; }
-    .m-shop-item:nth-child(3) .mk-ph { background: url(images/bouquets/native-wild.jpg) center / cover no-repeat; }
-    .m-shop-item:nth-child(4) .mk-ph { background: url(images/bouquets/garden-posy.jpg) center / cover no-repeat; }
+    .m-shop-item:nth-child(1) .mk-ph { background: url(images/bouquets/meadow.webp) center / cover no-repeat; }
+    .m-shop-item:nth-child(2) .mk-ph { background: url(images/bouquets/blush-peony.webp) center / cover no-repeat; }
+    .m-shop-item:nth-child(3) .mk-ph { background: url(images/bouquets/native-wild.webp) center / cover no-repeat; }
+    .m-shop-item:nth-child(4) .mk-ph { background: url(images/bouquets/garden-posy.webp) center / cover no-repeat; }
 
     .m-yoga { color: #fff; background: linear-gradient(180deg, #9fb08f 0%, #8fa285 50%, #6a7f63 100%); }
     .m-yoga::before { content: ''; position: absolute; width: 22em; aspect-ratio: 1; left: 52%; top: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255,244,220,0.95) 0 28%, rgba(255,244,220,0.25) 45%, transparent 70%); }
@@ -690,12 +687,7 @@
     .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.02em; color: var(--forest); }
 
     /* ANIMATIONS */
-    .fade-up { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease), transform 0.75s var(--ease); }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-    .paths-grid > .fade-up:nth-child(2), .pricing-grid > .fade-up:nth-child(2) { transition-delay: 0.1s; }
-    .pricing-grid > .fade-up:nth-child(3) { transition-delay: 0.2s; }
     @media (prefers-reduced-motion: reduce) {
-      .fade-up { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
       .showcase-card, .showcase-card::after { transition: none; }
     }
@@ -908,8 +900,8 @@
 </nav>
 
 <section class="hero hero--light">
-  <video class="hero-video" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-  <div class="hero-copy fade-up">
+  <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-copy">
     <h1 class="hero-title">Your business<br>deserves a <em>great</em> website.</h1>
     <p class="hero-sub">Modern websites for small businesses, with <strong>no upfront cost</strong>.<br>Just a simple monthly subscription.</p>
     <a href="#contact" class="btn-primary btn-light">Book a free call</a>
@@ -920,7 +912,7 @@
        <img src="your-screenshot.jpg" alt=""> (a 16:10 image, e.g. 1600×1000, fits best).
        On phones the cards are 4:5, so add a phone screenshot for them like this:
        <picture><source media="(max-width: 700px)" srcset="your-phone-screenshot.jpg"><img src="your-screenshot.jpg" alt=""></picture> -->
-  <div class="showcase fade-up" id="showcase" role="region" aria-roledescription="carousel" aria-label="Examples of websites we design" style="transition-delay:0.15s">
+  <div class="showcase" id="showcase" role="region" aria-roledescription="carousel" aria-label="Examples of websites we design" style="transition-delay:0.15s">
     <div class="showcase-stage">
 
       <div class="showcase-card" role="group" aria-roledescription="slide" aria-label="Café website example" data-type="Cafés &amp; bakeries">
@@ -1098,13 +1090,13 @@
 
 <section class="paths" id="paths">
   <div class="paths-inner">
-    <div class="head-center fade-up">
+    <div class="head-center">
       <h2 class="section-title">Due for a <em>refresh</em>, or starting fresh?</h2>
     </div>
 
     <div class="paths-grid">
-      <article class="path path-refresh fade-up">
-        <img class="path-shot" src="images/paths/refresh-salon.jpg" alt="A modern hair salon website we could design" width="1360" height="850" loading="lazy" decoding="async">
+      <article class="path path-refresh">
+        <img class="path-shot" src="images/paths/refresh-salon.webp" alt="A modern hair salon website we could design" width="1360" height="850" loading="lazy" decoding="async">
         <div class="path-body">
           <p class="path-kicker">$0 upfront</p>
           <h3 class="path-title">Refresh your website</h3>
@@ -1113,8 +1105,8 @@
         </div>
       </article>
 
-      <article class="path fade-up">
-        <img class="path-shot" src="images/paths/launch-blue-door.jpg" alt="A website for a newly opened sweet shop, with its owner smiling at the door" width="1360" height="850" loading="lazy" decoding="async">
+      <article class="path">
+        <img class="path-shot" src="images/paths/launch-blue-door.webp" alt="A website for a newly opened sweet shop, with its owner smiling at the door" width="1360" height="850" loading="lazy" decoding="async">
         <div class="path-body">
           <p class="path-kicker">Look established from day one</p>
           <h3 class="path-title">Launch your first website</h3>
@@ -1124,7 +1116,7 @@
       </article>
     </div>
 
-    <div class="compare fade-up">
+    <div class="compare">
       <div>
         <h3 class="compare-title">Why a monthly plan beats a big upfront bill</h3>
         <p class="compare-sub">We roll it all into one simple monthly plan, so you skip the big upfront bill and never pay extra for hosting or changes.</p>
@@ -1147,43 +1139,43 @@
 
 <section class="how" id="how">
   <div class="how-inner">
-    <div class="how-header fade-up" style="text-align:center;">
+    <div class="how-header" style="text-align:center;">
       <h2 class="section-title">Here&rsquo;s how it works:</h2>
     </div>
     <div class="steps-list">
       <div id="steps-line"></div>
-      <div class="step fade-up">
+      <div class="step">
         <div class="step-text">
           <p class="step-label">Step 1</p>
           <h3 class="step-title">Book a free 20-minute call</h3>
           <p class="step-desc">Tell us about your business, what you need, and what you're hoping to achieve. No commitment, no pressure. Just a conversation to see if we're the right fit.</p>
           <a href="#contact" class="btn-primary">Book a Call</a>
         </div>
-        <div class="step-visual"><img src="images/steps/step-1.jpg" alt="Two people chatting and smiling together, with the message: Tell us about your business" width="960" height="960" loading="lazy" decoding="async"></div>
+        <div class="step-visual"><img src="images/steps/step-1.webp" alt="Two people chatting and smiling together, with the message: Tell us about your business" width="960" height="960" loading="lazy" decoding="async"></div>
       </div>
-      <div class="step fade-up">
+      <div class="step">
         <div class="step-text">
           <p class="step-label">Step 2</p>
           <h3 class="step-title">We design your site</h3>
           <p class="step-desc">Our team gets to work building a custom website tailored to your brand. You'll review and approve the design before anything goes live.</p>
         </div>
-        <div class="step-visual"><img src="images/steps/step-2.jpg" alt="Two people smiling as they look over a design together on a laptop, with the message: That’s so us. We love it!" width="960" height="960" loading="lazy" decoding="async"></div>
+        <div class="step-visual"><img src="images/steps/step-2.webp" alt="Two people smiling as they look over a design together on a laptop, with the message: That’s so us. We love it!" width="960" height="960" loading="lazy" decoding="async"></div>
       </div>
-      <div class="step fade-up">
+      <div class="step">
         <div class="step-text">
           <p class="step-label">Step 3</p>
           <h3 class="step-title">Go live, for $0 upfront</h3>
           <p class="step-desc">Once you're happy, we launch your site. No large bill to pay. A simple monthly subscription covers everything.</p>
         </div>
-        <div class="step-visual"><img src="images/steps/step-3.jpg" alt="A finished café website, now live for $0 upfront, with a congratulations message from Midsomer" width="960" height="960" loading="lazy" decoding="async"></div>
+        <div class="step-visual"><img src="images/steps/step-3.webp" alt="A finished café website, now live for $0 upfront, with a congratulations message from Midsomer" width="960" height="960" loading="lazy" decoding="async"></div>
       </div>
-      <div class="step fade-up">
+      <div class="step">
         <div class="step-text">
           <p class="step-label">Step 4</p>
           <h3 class="step-title">We grow together</h3>
           <p class="step-desc">Your website evolves with your business. Request updates and add new pages, we're with you every step of the way.</p>
         </div>
-        <div class="step-visual"><img src="images/steps/step-4.jpg" alt="A smiling café owner at the counter holding a tablet, asking Midsomer to add a catering page" width="960" height="960" loading="lazy" decoding="async"></div>
+        <div class="step-visual"><img src="images/steps/step-4.webp" alt="A smiling café owner at the counter holding a tablet, asking Midsomer to add a catering page" width="960" height="960" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>
@@ -1193,12 +1185,12 @@
      the "after" sites are the same mock-ups used in the hero carousel. -->
 <section class="work" id="work">
   <div class="work-inner">
-    <div class="head-center fade-up">
+    <div class="head-center">
       <h2 class="section-title">Same business, <em>new look.</em></h2>
       <p class="section-sub">Drag the slider to see what a refresh can do for you.</p>
     </div>
 
-    <div class="ba fade-up">
+    <div class="ba">
       <div class="ba-tabs">
         <button class="ba-tab" type="button" aria-pressed="true" data-slide="0">Cafe</button>
         <button class="ba-tab" type="button" aria-pressed="false" data-slide="1">Plumber</button>
@@ -1354,12 +1346,12 @@
 <!-- PRICING -->
 <section class="pricing" id="pricing">
   <div class="pricing-inner">
-    <div class="head-center fade-up">
+    <div class="head-center">
       <h2 class="section-title">Our plans</h2>
       <p class="section-sub">One flat monthly fee covers everything from design, hosting, updates and support. No setup costs, no hidden extras.</p>
     </div>
     <div class="pricing-grid">
-      <div class="pricing-card fade-up">
+      <div class="pricing-card">
         <p class="pricing-plan">Refresh</p>
         <div class="pricing-price">$79</div>
         <p class="pricing-period">per month, no lock-in</p>
@@ -1374,7 +1366,7 @@
         </ul>
         <a href="#contact" class="pricing-cta">Get started</a>
       </div>
-      <div class="pricing-card fade-up">
+      <div class="pricing-card">
         <p class="pricing-plan">New website</p>
         <div class="pricing-price">$99</div>
         <p class="pricing-period">per month, no lock-in</p>
@@ -1389,7 +1381,7 @@
         </ul>
         <a href="#contact" class="pricing-cta">Get started</a>
       </div>
-      <div class="pricing-card featured fade-up">
+      <div class="pricing-card featured">
         <p class="pricing-plan">Growth</p>
         <div class="pricing-price">$249</div>
         <p class="pricing-period">per month, no lock-in</p>
@@ -1411,10 +1403,10 @@
 
 <section class="faq" id="faq">
   <div class="faq-inner">
-    <div class="faq-intro fade-up">
+    <div class="faq-intro">
       <h2 class="section-title">Have some questions?</h2>
     </div>
-    <div class="faq-list fade-up">
+    <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span class="faq-q-text">How does $0 upfront actually work?</span><span class="faq-icon" aria-hidden="true"></span></button>
         <div class="faq-a"><div class="faq-a-inner"><p>We cover the cost of designing and building your website. Instead of a large upfront payment, you pay a simple monthly subscription that covers your site, hosting, and ongoing support.</p></div></div>
@@ -1445,11 +1437,11 @@
 
 <section class="contact" id="contact">
   <div class="contact-inner">
-    <div class="contact-intro fade-up">
+    <div class="contact-intro">
       <h2 class="section-title">Book your free<br>20-minute call</h2>
       <p class="section-sub">Tell us a bit about your business and we'll be in touch to arrange a quick call. No commitment required.</p>
     </div>
-    <form class="contact-form fade-up" id="contact-form" method="POST" action="https://midsomer-forms.victoria-292.workers.dev/?site=midsomer-design">
+    <form class="contact-form" id="contact-form" method="POST" action="https://midsomer-forms.victoria-292.workers.dev/?site=midsomer-design">
       <div class="form-hp" aria-hidden="true"><label for="cf-company">Company website</label><input id="cf-company" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="form-group"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error"><p class="form-error" id="cf-name-error" role="alert"></p></div>
       <div class="form-row">
@@ -1534,28 +1526,10 @@
     history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
   }
 
-  // Immediately make visible any elements already in the viewport on load
-  function checkVisible() {
-    document.querySelectorAll('.fade-up').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('visible');
-      }
-    });
-  }
-  checkVisible();
-  window.addEventListener('load', checkVisible);
-
-  // Observer handles elements that come into view on scroll
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      // Pricing cards reveal together: on mobile the off-screen ones sit in a sideways scroller and never intersect
-      const group = e.target.closest('.pricing-grid');
-      (group ? group.querySelectorAll('.fade-up') : [e.target]).forEach(el => el.classList.add('visible'));
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  // Once the page is up, fetch the photos further down so they are ready before anyone scrolls to them
+  window.addEventListener('load', () => {
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  });
 
   // Nav state
   const navEl = document.getElementById('nav');
@@ -1565,10 +1539,16 @@
     const video = document.querySelector('.hero-video');
     if (!video) return;
     const shape = window.matchMedia('(max-aspect-ratio: 4/5)').matches ? 'tall' : 'wide';
-    video.poster = `images/hero/bloom-${shape}.jpg`;
+    video.poster = `images/hero/bloom-${shape}.webp`;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    video.src = `images/hero/bloom-${shape}.mp4`;
-    video.play().catch(() => {});
+    // Load it once the page itself is ready, and only play it while it's on screen
+    const start = () => {
+      video.src = `images/hero/bloom-${shape}-v2.mp4`;
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
+      }).observe(video);
+    };
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   })();
 
   function onScroll() {
